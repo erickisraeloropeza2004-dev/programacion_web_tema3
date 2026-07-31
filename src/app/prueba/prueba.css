@@ -1,0 +1,25 @@
+h1 {
+    color: chocolate;
+}
+
+button{
+    border-style: dashed;
+    font-size: 20px;
+}
+
+.rojoGrande{
+    color: red;
+    font-size: 64px;
+}
+
+.azulChico{
+    color: blue;
+    font-size: 12px;
+}
+
+:host {
+    display: block;
+    min-height: 100vh;
+background-color: lightblue;
+    padding: 20px;
+}

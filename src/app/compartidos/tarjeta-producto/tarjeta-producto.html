@@ -1,0 +1,21 @@
+<p-card [header]="producto().nombre">
+  <p>{{ producto().descripcion }}</p>
+
+  <p-tag
+    severity="success"
+    [rounded]="true"
+    [value]="'$' + producto().precio.toLocaleString('es-MX')"
+  />
+
+  <ng-template pTemplate="footer">
+    <div class="acciones">
+      <button pButton type="button" class="favorito-btn" (click)="agregarAFavoritos()" [disabled]="isFavorito" [class.favorito]="isFavorito">
+        <span pButtonLabel>{{ isFavorito ? 'Favorito' : 'Agregar a favoritos' }}</span>
+      </button>
+
+      <a [routerLink]="['/productos', producto().id]" pButton>
+        <span pButtonLabel>Ver detalle</span>
+      </a>
+    </div>
+  </ng-template>
+</p-card>

@@ -1,0 +1,48 @@
+<section class="favoritos">
+  <p-card header="Favoritos" class="p-card p-component">
+    <div class="p-card-body">
+      <div class="resumen">
+        <p>Productos favoritos: {{ total() }}</p>
+      </div>
+
+      <div class="lista">
+        @for (producto of favoritos; track producto.id) {
+          <p-card [header]="producto.nombre" class="favorito-card p-card p-component">
+            <div class="p-card-body">
+              <div class="p-card-content">
+                <p>{{ producto.descripcion }}</p>
+                <p-tag severity="success" [value]="'$' + producto.precio.toLocaleString('es-MX')" />
+              </div>
+            </div>
+            <ng-template pTemplate="footer">
+              <div class="acciones">
+                <a [routerLink]="['/productos', producto.id]" pButton>
+                  <span pButtonLabel>Ver detalle</span>
+                </a>
+                <button pButton type="button" class="p-button-danger" (click)="abrirConfirmacion(producto)">
+                  <span pButtonLabel>Eliminar</span>
+                </button>
+              </div>
+            </ng-template>
+          </p-card>
+        } @empty {
+          <p-message severity="info" text="No hay productos favoritos todavía."></p-message>
+          <a routerLink="/productos" pButton>
+            <span pButtonLabel>Explorar productos</span>
+          </a>
+        }
+      </div>
+    </div>
+  </p-card>
+
+  <p-dialog header="Confirmar eliminación" [(visible)]="mostrarDialogo" modal="true" [style]="{width: '320px'}">
+    <div *ngIf="productoAEliminar">
+      <p><strong>{{ productoAEliminar?.nombre }}</strong></p>
+      <p>¿Deseas eliminar este producto de tus favoritos?</p>
+    </div>
+    <ng-template pTemplate="footer">
+      <button pButton type="button" class="p-button p-button-secondary" (click)="cancelarEliminar()">Cancelar</button>
+      <button pButton type="button" class="p-button-danger" (click)="confirmarEliminar()">Eliminar</button>
+    </ng-template>
+  </p-dialog>
+</section>

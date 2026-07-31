@@ -1,0 +1,32 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+p-card {
+  display: block;
+  height: 100%;
+}
+
+p {
+  min-height: 3rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+a {
+  margin-top: 1rem;
+  text-decoration: none;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.favorito-btn.favorito {
+  background-color: #16a34a;
+  border-color: #16a34a;
+  color: #fff;
+}

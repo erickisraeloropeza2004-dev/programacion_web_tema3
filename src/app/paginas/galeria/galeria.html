@@ -1,0 +1,15 @@
+<section class="galeria">
+  <div class="encabezado">
+    <h1>Galería de imágenes</h1>
+    <p>Una pequeña colección visual para mostrar contenido atractivo en tu proyecto.</p>
+  </div>
+
+  <div class="galeria-grid">
+    <article class="tarjeta-imagen" *ngFor="let imagen of imagenes">
+      <img [src]="imagen.url" [alt]="imagen.titulo" />
+      <div class="texto">
+        <h2>{{ imagen.titulo }}</h2>
+      </div>
+    </article>
+  </div>
+</section>
